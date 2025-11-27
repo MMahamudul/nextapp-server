@@ -22,7 +22,7 @@ const client = new MongoClient(uri, {
 async function run() {
   try {
     
-  // await client.connect(); 
+  await client.connect(); 
     
     const db = client.db('bookDB');
     const courseCollection = db.collection('courses')
@@ -74,7 +74,7 @@ app.delete("/courses/:id", async (req, res) => {
 });
 
 
-    // await client.db("admin").command({ ping: 1 });
+    await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } finally {
     
@@ -83,10 +83,6 @@ app.delete("/courses/:id", async (req, res) => {
 }
 run().catch(console.dir);
 
-/* app.listen(port, () => {
+app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)
-}) */
-app.get('/', (req, res) => {
-  res.send('next js')
 })
-module.exports = app
